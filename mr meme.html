@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meme Generator</title>
+
+<style>
+body {
+  margin: 0;
+  background: #111;
+  color: white;
+  font-family: Impact, Arial Black, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  margin: 10px;
+}
+
+.controls {
+  padding: 10px;
+}
+
+input {
+  width: 90%;
+  margin: 5px;
+  padding: 8px;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  margin-top: 5px;
+}
+
+canvas {
+  margin-top: 10px;
+  max-width: 100%;
+  border: 2px solid white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 Meme Generator 🔥</h1>
+
+<div class="controls">
+  <input type="file" id="imageInput" accept="image/*"><br>
+  <input type="text" id="topText" placeholder="TOP TEXT"><br>
+  <input type="text" id="bottomText" placeholder="BOTTOM TEXT"><br>
+  <button onclick="drawMeme()">Generate Meme</button>
+</div>
+
+<canvas id="memeCanvas"></canvas>
+
+<script>
+const canvas = document.getElementById("memeCanvas");
+const ctx = canvas.getContext("2d");
+let image = new Image();
+
+document.getElementById("imageInput").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  image.src = URL.createObjectURL(file);
+  image.onload = () => {
+    canvas.width = image.width;
+    canvas.height = image.height;
+    drawMeme();
+  };
+});
+
+function drawMeme() {
+  if (!image.src) return;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(image, 0, 0);
+
+  ctx.fillStyle = "white";
+  ctx.strokeStyle = "black";
+  ctx.lineWidth = canvas.width / 50;
+  ctx.textAlign = "center";
+  ctx.font = `${canvas.width / 10}px Impact`;
+
+  const topText = document.getElementById("topText").value.toUpperCase();
+  const bottomText = document.getElementById("bottomText").value.toUpperCase();
+
+  ctx.strokeText(topText, canvas.width / 2, canvas.height * 0.1);
+  ctx.fillText(topText, canvas.width / 2, canvas.height * 0.1);
+
+  ctx.strokeText(bottomText, canvas.width / 2, canvas.height * 0.95);
+  ctx.fillText(bottomText, canvas.width / 2, canvas.height * 0.95);
+}
+</script>
+
+</body>
+</html>
